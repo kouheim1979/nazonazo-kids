@@ -705,6 +705,13 @@ async function initApp(){
   showLoadingState();
   const ok = await loadQuestions();
   if(!ok) return;
+  // Replaced questions have new IDs: retain scores, discard only obsolete review references.
+  const validReviewIds = new Set(QUESTIONS.map(q => q.id));
+  const validWrongIds = stats.wrongIds.filter(id => validReviewIds.has(id));
+  if(validWrongIds.length !== stats.wrongIds.length){
+    stats.wrongIds = validWrongIds;
+    saveStats();
+  }
   warnQuestionDataIssues();
   renderGenreCards("homeGenreGrid");
   renderMiniStats();
