@@ -3,52 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EAD5">
 <title>小4なぞなぞ探偵団</title>
 <style>
 :root{
-  --ink:#1f1833;
-  --muted:#625b78;
-  --line:#2a2040;
-  --paper:#fffdf5;
-  --bg:#fff4c7;
-  --yellow:#ffd84d;
-  --orange:#ff9f43;
-  --pink:#ff5c8a;
-  --blue:#4d8dff;
-  --green:#47c978;
-  --purple:#8b5cf6;
-  --red:#ef4444;
-  --shadow:5px 5px 0 rgba(31,24,51,.95);
-  --softShadow:0 12px 30px rgba(31,24,51,.16);
+ --bg:#F6F1E5;--bg-warm:#EFE3C9;--paper:#FFFDF8;--card-soft:#FAF5E8;--ink:#2C2118;--muted:#6C5A49;--brown:#633D1F;--brown-deep:#432813;--line:#E2D5BC;--strong:#CBB792;--navy:#1E2E4A;--navy-soft:#E6ECF5;--gold:#E5A626;--gold-soft:#FDF3D6;--terra:#B2522E;--terra-soft:#F9E7DF;--sage:#387259;--sage-soft:#E3F1EA;--plum:#6C4A82;--plum-soft:#F0E9F5;--shadow:0 2px 6px rgba(67,40,19,.06);--softShadow:0 8px 24px rgba(67,40,19,.09);
 }
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle at center,rgba(31,24,51,.16) 1.4px,transparent 1.5px);background-size:26px 26px;opacity:.65}
-button,input{font:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.app{position:relative;z-index:1;width:min(1080px,100%);margin:0 auto;padding:14px 14px 36px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 75%,rgba(255,244,199,0));padding:8px 0 14px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:.02em}
-.logo{width:48px;height:48px;border:3px solid var(--line);border-radius:16px;background:var(--yellow);box-shadow:var(--shadow);display:grid;place-items:center;font-size:27px;transform:rotate(-4deg)}
-.brandText{line-height:1.1}.brandText small{display:block;color:var(--muted);font-size:12px;font-weight:900;margin-top:3px}.miniStats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.chip{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);border-radius:999px;background:#fff;padding:7px 10px;font-weight:900;box-shadow:2px 2px 0 var(--line);font-size:13px;white-space:nowrap}
-.screen{display:none}.screen.active{display:block;animation:popIn .18s ease-out}@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-.card{background:var(--paper);border:4px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow);margin:12px 0}.hero{display:grid;grid-template-columns:1fr;gap:14px;overflow:hidden;position:relative}.hero:after{content:"?";position:absolute;right:12px;bottom:-40px;font-size:160px;font-weight:1000;color:rgba(31,24,51,.08);transform:rotate(10deg)}
-h1{font-size:clamp(30px,8vw,58px);line-height:1.05;margin:0;font-weight:1000;letter-spacing:-.04em}h2{font-size:clamp(24px,6vw,36px);margin:0 0 10px;font-weight:1000;letter-spacing:-.03em}h3{font-size:22px;margin:0 0 8px}.lead{font-size:18px;line-height:1.75;margin:12px 0 0;color:var(--muted);font-weight:800}.mascot{display:grid;place-items:center;font-size:96px;filter:drop-shadow(5px 5px 0 rgba(31,24,51,.2));animation:float 2.5s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;gap:12px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.btn{min-height:56px;border:3px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:1000;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--line);transition:.08s transform,.08s box-shadow;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}.btn.primary{background:var(--pink);color:#fff}.btn.blue{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.yellow{background:var(--yellow)}.btn.orange{background:var(--orange);color:#fff}.btn.purple{background:var(--purple);color:#fff}.btn.ghost{background:#fff}.btn.danger{background:#fff0f0;color:#991b1b}.btn.full{width:100%}.btn.small{min-height:42px;padding:8px 12px;border-radius:14px;font-size:14px;box-shadow:3px 3px 0 var(--line)}.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--line)}
-.genreCard{border:3px solid var(--line);border-radius:22px;background:#fff;padding:16px;box-shadow:4px 4px 0 var(--line);text-align:left;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.genreCard .icon{font-size:32px}.genreTitle{font-size:22px;font-weight:1000}.genreMeta{font-size:13px;color:var(--muted);font-weight:900}.medal{display:inline-flex;border:2px solid var(--line);background:var(--yellow);border-radius:999px;padding:4px 8px;font-weight:1000;font-size:12px;box-shadow:2px 2px 0 var(--line)}
-.statusLine{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.progressWrap{height:18px;border:3px solid var(--line);border-radius:999px;background:#fff;overflow:hidden;box-shadow:3px 3px 0 var(--line);margin:10px 0 14px}.progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange));transition:.2s width}.questionBox{background:#fff;border:3px solid var(--line);border-radius:22px;padding:18px;box-shadow:inset 0 0 0 4px rgba(255,216,77,.35);margin:12px 0}.questionText{font-size:clamp(22px,5.5vw,34px);line-height:1.55;font-weight:1000;white-space:pre-wrap}.subInfo{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{border:2px solid var(--line);border-radius:999px;background:#f2f0ff;padding:5px 10px;font-weight:1000;font-size:13px}.tag.easy{background:#e8fff0}.tag.normal{background:#eef5ff}.tag.hard{background:#fff0d6}.tag.challenge{background:#ffe6ef}
-.answerInput{width:100%;min-height:62px;border:3px solid var(--line);border-radius:18px;background:#fff;padding:12px 14px;font-size:22px;font-weight:900;box-shadow:3px 3px 0 var(--line)}.answerInput:focus{outline:none;box-shadow:0 0 0 4px rgba(77,141,255,.28),3px 3px 0 var(--line)}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.choiceBtn{min-height:66px;background:#fff;text-align:center}.choiceBtn.selected{background:var(--blue);color:#fff;transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}.hintArea{display:grid;gap:8px;margin:12px 0}.hintBox{border:3px dashed var(--line);border-radius:18px;padding:12px 14px;background:#fff8d9;font-weight:900;line-height:1.6}.notice{padding:12px 14px;border:3px solid var(--line);border-radius:18px;background:#fff;box-shadow:3px 3px 0 var(--line);font-weight:900;line-height:1.6}.notice.ok{background:#eafff1}.notice.ng{background:#fff0f3}.notice.warn{background:#fff8d9}.resultTitle{font-size:clamp(30px,8vw,52px);font-weight:1000;line-height:1.1}.answerReveal{font-size:26px;font-weight:1000;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:3px 3px 0 var(--line);margin:10px 0}.explain{font-size:17px;line-height:1.75;font-weight:800;color:var(--muted)}.learning{background:#eef5ff;border:3px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:3px 3px 0 var(--line);line-height:1.7;font-weight:900}.scoreBig{font-size:54px;font-weight:1000;line-height:1;color:var(--pink);text-shadow:3px 3px 0 var(--line);-webkit-text-stroke:1.5px var(--line)}
-.statGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.statBox{border:3px solid var(--line);border-radius:20px;background:#fff;padding:12px;text-align:center;box-shadow:3px 3px 0 var(--line)}.statNum{font-size:28px;font-weight:1000}.statLabel{font-size:12px;color:var(--muted);font-weight:1000}.wrongList{display:grid;gap:8px}.wrongItem{border:2px solid var(--line);border-radius:16px;background:#fff;padding:10px;font-weight:900}.confetti{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}.piece{position:absolute;top:-20px;width:12px;height:18px;background:var(--pink);border:2px solid var(--line);animation:fall 900ms ease-in forwards}.piece:nth-child(2n){background:var(--yellow)}.piece:nth-child(3n){background:var(--blue)}.piece:nth-child(4n){background:var(--green)}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(120px);z-index:200;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:999px;padding:12px 18px;font-weight:1000;box-shadow:var(--softShadow);transition:.2s transform;max-width:calc(100% - 24px);text-align:center}.toast.show{transform:translateX(-50%) translateY(0)}
-@media (min-width:760px){.hero{grid-template-columns:1.35fr .65fr;align-items:center}.app{padding:22px 20px 44px}.card{padding:24px}.genreGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:680px){.topbar{align-items:flex-start}.miniStats{font-size:12px}.grid.two,.grid.three,.choices,.statGrid{grid-template-columns:1fr}.brandText small{display:none}.chip{font-size:12px;padding:6px 8px}.mascot{font-size:74px}.card{border-radius:22px;padding:15px;box-shadow:4px 4px 0 var(--line)}.btn{min-height:54px}.questionText{font-size:24px}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;color:var(--ink);background-color:var(--bg);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
+body{background-image:radial-gradient(rgba(99,61,31,.045) 1px,transparent 1px);background-size:20px 20px;min-height:100dvh}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{width:min(780px,100%);margin:auto;padding:calc(12px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));min-height:100dvh}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:var(--shadow);margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--brown);font-size:.95rem;cursor:pointer;padding:4px 6px;border-radius:10px}.brand:hover{background:var(--card-soft)}.logo{width:26px;height:26px;display:grid;place-items:center;flex-shrink:0}.logo svg{width:100%;height:100%}.brandText small{display:none}.miniStats{display:flex;gap:6px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--card-soft);padding:4px 9px;font-size:.76rem;font-weight:800;color:var(--brown);white-space:nowrap}
+.screen{display:none}.screen.active{display:flex;flex-direction:column;gap:14px;animation:fadeSlide .22s ease-out}@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--softShadow);margin:0;min-width:0}.hero{padding:0;overflow:hidden}.hero-banner{background:linear-gradient(180deg,#F4E7CC,#ECDAB6);padding:24px 20px 20px;text-align:center;border-bottom:1.5px solid var(--line)}.mascot{width:104px;height:104px;margin:0 auto 10px;display:grid;place-items:center;animation:floatGentle 4s ease-in-out infinite}.mascot svg{width:104px;height:104px}@keyframes floatGentle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+h1{font-size:clamp(1.45rem,4.5vw,1.9rem);font-weight:900;color:var(--brown);letter-spacing:.03em;margin:0;line-height:1.45}h2{font-size:1.1rem;font-weight:900;color:var(--brown);margin:0 0 10px}h3{font-size:1rem;margin:0 0 8px}.lead{font-size:.98rem;line-height:1.75;color:var(--ink);margin:0}.hero-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}.hero-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.category{font-size:.85rem;font-weight:800;color:var(--terra);letter-spacing:.04em}.case-total{font-size:.75rem;font-weight:700;color:var(--muted);background:var(--card-soft);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.rank-strip{background:var(--card-soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}.rank-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.rank-name{display:flex;align-items:center;gap:8px}.rank-seal{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:.9rem;flex-shrink:0}.rank-label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.2}.rank-title{font-size:1rem;font-weight:900;color:var(--navy)}.rank-stats{font-size:.85rem;font-weight:800;color:var(--brown)}.rank-track{height:9px;background:#E7DCC5;border-radius:999px;overflow:hidden}.rank-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));border-radius:999px;transition:width .4s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;gap:10px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.cta-row{display:grid;grid-template-columns:1fr auto;gap:10px}.today-row{display:flex;justify-content:center}.today-row .btn{min-height:40px;width:100%}
+.btn{min-height:52px;border:1.5px solid var(--strong);border-radius:14px;padding:12px 16px;font-weight:800;background:var(--paper);color:var(--brown);transition:transform .1s,background .15s,box-shadow .1s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;font-size:.94rem}.btn:hover{background:var(--card-soft)}.btn:active{transform:translateY(2px)}.btn.primary{background:var(--navy);border-color:var(--navy);color:#FFFDF8;box-shadow:0 4px 0 #111B2E;font-size:1.02rem}.btn.primary:hover{background:#273C60}.btn.primary:active{box-shadow:0 2px 0 #111B2E}.btn.blue,.btn.purple{background:var(--navy-soft);color:var(--navy);border-color:#C5D3E8}.btn.green{background:var(--sage-soft);color:var(--sage)}.btn.yellow,.btn.orange{background:var(--gold-soft);border-color:#E5C77E;color:var(--brown-deep)}.btn.ghost{background:var(--paper)}.btn.danger{color:var(--terra);background:var(--terra-soft);border-color:#D79C8D}.btn.full{width:100%}.btn.small{min-height:38px;padding:7px 12px;border-radius:10px;font-size:.86rem}.btn[disabled]{opacity:.5;cursor:default;transform:none}
+.howto{border-top:1px solid var(--line);padding-top:12px}.howto summary{cursor:pointer;font-size:.95rem;font-weight:800;padding:6px 4px}.howto ol{padding-left:22px;margin:8px 0 0;color:var(--muted);font-size:.88rem}.howto li+li{margin-top:6px}.section-heading{font-size:.92rem;font-weight:800;color:var(--brown);margin:4px 2px 0}
+.genreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.genreCard{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;text-align:left;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);min-height:78px;color:var(--ink);transition:transform .14s,border-color .14s,box-shadow .14s}.genreCard:hover{transform:translateY(-2px);border-color:var(--strong);box-shadow:var(--softShadow)}.genreCard .icon{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:var(--gold-soft);font-size:23px}.genreCard:nth-child(1) .icon{background:var(--terra-soft);color:var(--terra)}.genreCard:nth-child(2) .icon{background:var(--navy-soft);color:var(--navy)}.genreCard:nth-child(3) .icon{background:var(--sage-soft);color:var(--sage)}.genreCard:nth-child(4) .icon{background:var(--plum-soft);color:var(--plum)}.genreCard:nth-child(6) .icon,.genreCard:nth-child(7) .icon{background:var(--navy-soft)}.genre-info{flex:1;min-width:0}.genreTitle{font-size:.98rem;font-weight:800}.genreMeta{font-size:.75rem;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}.genreCard .row{justify-content:flex-end;gap:4px}.genreCard .chip{border-radius:999px}.medal{display:inline-flex;border:1px solid #E5C77E;background:var(--gold-soft);color:var(--brown);border-radius:999px;padding:4px 8px;font-weight:800;font-size:.75rem}
+.statusLine{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.statusLine h2{margin:0}.statusLine .row{gap:6px}.progressWrap{height:9px;border-radius:999px;background:#E7DCC5;overflow:hidden;margin:10px 0 14px}.progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--terra));border-radius:999px;transition:width .25s}
+.questionBox{background:var(--paper);border:0;border-radius:14px;padding:0;margin:12px 0 16px;display:flex;flex-direction:column-reverse;gap:12px}.questionText{font-size:clamp(1.12rem,3.4vw,1.32rem);line-height:1.75;font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere}.subInfo{display:flex;gap:6px;flex-wrap:wrap}.tag{border:0;border-radius:999px;background:var(--navy-soft);color:var(--navy);padding:4px 11px;font-weight:800;font-size:.78rem}.tag[data-genre="国語"]{background:var(--terra-soft);color:var(--terra)}.tag[data-genre="理科"]{background:var(--sage-soft);color:var(--sage)}.tag[data-genre="社会"]{background:var(--plum-soft);color:var(--plum)}.tag.easy{background:var(--sage-soft);color:var(--sage)}.tag.normal{background:var(--navy-soft)}.tag.hard{background:var(--gold-soft);color:var(--brown)}.tag.challenge{background:var(--terra-soft);color:var(--terra)}
+.answerInput{width:100%;min-height:56px;border:1.5px solid var(--strong);border-radius:14px;background:var(--card-soft);padding:12px 14px;color:var(--ink);font-size:1rem;font-weight:800}.answerInput:focus{outline:2px solid var(--gold);outline-offset:2px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;counter-reset:choice}.choiceBtn{min-height:56px;background:var(--card-soft);color:var(--ink);border-color:var(--line);text-align:left;justify-content:flex-start;overflow-wrap:anywhere}.choiceBtn:before{counter-increment:choice;content:counter(choice);width:26px;height:26px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--strong);border-radius:8px;color:var(--brown);font-size:.78rem;font-weight:900;flex-shrink:0}.choiceBtn:hover{background:var(--bg-warm)}.choiceBtn.selected{background:var(--navy-soft);color:var(--navy);border-color:var(--navy)}.choiceBtn.selected:before{background:var(--navy);color:white;border-color:var(--navy)}.hintArea{display:grid;gap:8px;margin:12px 0}.hintArea:empty{display:none}.hintBox{border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 13px;background:#FDF9EE;color:var(--brown-deep);font-size:.88rem;line-height:1.65;animation:fadeSlide .18s ease-out}
+.notice{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card-soft);font-size:.9rem;line-height:1.7;color:var(--ink)}.notice.ok{background:var(--sage-soft);border-color:#BBD9C9;color:#1D4A37}.notice.ng{background:var(--terra-soft);border-color:#E6B8A8;color:var(--terra)}.notice.warn{background:var(--gold-soft);border-color:#E5C77E;color:var(--brown)}
+#screenFeedback .card{border:2px solid var(--sage)}#screenFeedback .card:has(.notice.ng){border-color:var(--terra)}.resultTitle{display:inline-flex;align-items:center;font-size:.92rem;font-weight:900;color:var(--sage);border:2px solid var(--sage);padding:4px 12px;border-radius:8px;transform:rotate(-2deg);letter-spacing:.04em}.card:has(.notice.ng) .resultTitle{color:var(--terra);border-color:var(--terra)}.answerReveal{font-size:1.1rem;font-weight:900;background:var(--card-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;color:var(--brown)}.explain{font-size:.92rem;line-height:1.75;color:var(--ink);background:var(--card-soft);border-radius:14px;padding:13px 15px;margin:12px 0 0}.learning{background:var(--navy-soft);border:1.5px solid #C5D3E8;border-radius:14px;padding:14px 15px;line-height:1.75;font-size:.92rem;color:var(--navy)}.explain-label{display:block;font-weight:900;font-size:.76rem;color:var(--brown);margin-bottom:4px}.scoreBig{font-size:2.1rem;font-weight:900;line-height:1.25;color:var(--navy)}#screenResult .card{text-align:center}#screenResult .statusLine,#screenResult .row{justify-content:center}
+.statGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.statBox{border:1px solid var(--line);border-radius:14px;background:var(--card-soft);padding:12px;text-align:center}.statNum{font-size:1.45rem;font-weight:900;color:var(--navy)}.statLabel{font-size:.75rem;color:var(--muted);font-weight:800}.wrongList{display:grid;gap:8px;margin-top:12px}.wrongItem{border:1px solid var(--line);border-radius:14px;background:var(--card-soft);padding:14px;font-size:.9rem;font-weight:700}.muted{color:var(--muted)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}.piece{position:absolute;top:-20px;width:9px;height:14px;background:var(--gold);border-radius:2px;animation:fall 900ms ease-in forwards}.piece:nth-child(2n){background:var(--terra)}.piece:nth-child(3n){background:var(--navy)}.piece:nth-child(4n){background:var(--sage)}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(150px);z-index:200;background:var(--navy);color:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:800;box-shadow:var(--softShadow);transition:.2s transform;max-width:calc(100% - 24px);text-align:center}.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:540px){.choices,.genreGrid,.grid.three{grid-template-columns:1fr}.cta-row{grid-template-columns:1fr}.statGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:16px}.hero{padding:0}.hero-body{padding:18px 16px 20px}.hero-banner{padding:24px 16px 20px}.statusLine .row{gap:4px}#screenQuiz .card>.row .btn{flex:1}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.confetti{display:none}}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand" role="button" tabindex="0" onclick="goHome()" onkeydown="if(event.key==='Enter')goHome()">
-      <div class="logo" aria-hidden="true">🕵️</div>
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="16" fill="#F2B830" stroke="#3E2514" stroke-width="4"/><circle cx="30" cy="34" r="10.5" fill="#1E2E4A"/><circle cx="26" cy="30" r="2.8" fill="#fff"/><path d="M42 46 L53 57" stroke="#3E2514" stroke-width="8" stroke-linecap="round"/><path d="M42 46 L52 56" stroke="#D99B38" stroke-width="4" stroke-linecap="round"/><path d="M12 24 C16 10,44 10,48 24 Z" fill="#C28840" stroke="#3E2514" stroke-width="3.5"/><path d="M9 24 Q30 17 51 26" stroke="#3E2514" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
       <div class="brandText">小4なぞなぞ探偵団<small>ひらめきで勉強しよう</small></div>
     </div>
     <div class="miniStats" id="miniStats"></div>
@@ -57,25 +49,18 @@ h1{font-size:clamp(30px,8vw,58px);line-height:1.05;margin:0;font-weight:1000;let
   <main>
     <section id="screenHome" class="screen active">
       <div class="card hero">
-        <div>
-          <h1>なぞなぞを解いて、<br>名探偵になろう！</h1>
-          <p class="lead">国語・算数・理科・社会の知識を、なぞなぞで楽しく復習できます。答えたあとは、学校の勉強につながる解説も出ます。</p>
-          <div class="row" style="margin-top:18px">
-            <button class="btn primary" onclick="showGenreScreen()">🚀 スタート</button>
-            <button class="btn yellow" onclick="startTodayQuestion()">📅 今日の一問</button>
-            <button class="btn blue" onclick="showStatsScreen()">📊 成績を見る</button>
-          </div>
-        </div>
-        <div class="mascot" aria-hidden="true">🔎</div>
-      </div>
-      <div class="card">
-        <h2>このアプリでできること</h2>
-        <div class="grid three">
-          <div class="notice">🧠 なぞなぞで<br>ひらめきを育てる</div>
-          <div class="notice">📚 解説で<br>小4の学習につなげる</div>
-          <div class="notice">🏅 メダルとランクで<br>やる気アップ</div>
+        <div class="hero-banner"><div class="mascot" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><pattern id="plaid" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="12" height="12" fill="#C88D44"/><rect width="6" height="12" fill="#A86E2B" opacity=".55"/><rect width="12" height="6" fill="#8C541C" opacity=".38"/></pattern></defs><g transform="rotate(42 60 66)"><rect x="82" y="59" width="28" height="14" rx="6" fill="#E39B3B" stroke="#3B2314" stroke-width="4.5"/><line x1="90" y1="61" x2="90" y2="71" stroke="#3B2314" stroke-width="3.5"/></g><circle cx="56" cy="67" r="30" fill="#F5BC2E" stroke="#3B2314" stroke-width="5"/><circle cx="56" cy="67" r="22" fill="#1D2B48" stroke="#3B2314" stroke-width="3.5"/><path d="M43 58 A16 16 0 0 1 56 49" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".88"/><circle cx="42" cy="66" r="2.6" fill="#fff" opacity=".85"/><g transform="rotate(14 58 38)"><path d="M52 17 C46 11,56 8,59 15 C63 8,73 11,66 17 Z" fill="#8D5524" stroke="#3B2314" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 44 C26 16,90 16,92 44 Z" fill="url(#plaid)" stroke="#3B2314" stroke-width="4.5" stroke-linejoin="round"/><path d="M58 17 C54 27,54 36,56 43" stroke="#3B2314" stroke-width="3" fill="none" opacity=".7"/><path d="M16 44 Q58 31 100 44 Q94 52 80 48 Q58 41 36 48 Q22 52 16 44 Z" fill="#7D4921" stroke="#3B2314" stroke-width="4" stroke-linejoin="round"/></g></svg></div><h1>小4なぞなぞ探偵団</h1></div>
+        <div class="hero-body">
+          <div class="hero-meta"><span class="category">学び・クイズ</span><span id="homeCaseTotal" class="case-total">事件ファイル</span></div>
+          <p class="lead">なぞなぞを解いて名探偵に。解説を読みながら、小4の学習にもつなげよう。</p>
+          <div class="rank-strip"><div class="rank-top"><div class="rank-name"><span id="homeRankLevel" class="rank-seal">Lv1</span><div><span class="rank-label">探偵ランク</span><span id="homeRankTitle" class="rank-title">見習い探偵</span></div></div><span id="homeRankStats" class="rank-stats">0問正解　★ 0点</span></div><div class="rank-track" role="progressbar" aria-label="次の探偵ランクまで" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="homeRankTrack"><div id="homeRankFill" class="rank-fill" style="width:0%"></div></div></div>
+          <div class="cta-row"><button class="btn primary" onclick="startGenre('ミックス')">遊ぶ（8問ランダム捜査） ↗</button><button class="btn ghost" onclick="showStatsScreen()">探偵ノート</button></div>
+          <div class="today-row"><button class="btn yellow" onclick="startTodayQuestion()">今日の一問</button></div>
+          <details class="howto"><summary>遊び方</summary><ol><li>「遊ぶ」または好きな教科の事件ファイルを選んで捜査スタート。</li><li>答えを選ぶか、入力しよう。迷ったら2つのヒントを使えます。</li><li>答え合わせでなぞなぞの解説と学習ポイントを確認しよう。</li><li>得点とメダルを集めて、伝説の探偵をめざそう！</li></ol></details>
         </div>
       </div>
+      <div class="section-heading">教科べつ事件ファイル</div>
+      <div id="homeGenreGrid" class="grid genreGrid"></div>
     </section>
 
     <section id="screenGenre" class="screen">
@@ -285,7 +270,7 @@ function showScreen(id){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function goHome(){showScreen("screenHome")}
+function goHome(){renderGenreCards("homeGenreGrid");showScreen("screenHome")}
 function showGenreScreen(){renderGenreCards();showScreen("screenGenre")}
 function showStatsScreen(){renderStatsScreen();showScreen("screenStats")}
 
@@ -295,6 +280,16 @@ function renderMiniStats(){
     <span class="chip">✅ ${stats.totalCorrect}問</span>
     <span class="chip">🎖️ ${getRank(stats.totalCorrect)}</span>
   `;
+  const n = stats.totalCorrect;
+  const level = n >= 60 ? 4 : n >= 30 ? 3 : n >= 10 ? 2 : 1;
+  const limits = [0, 10, 30, 60];
+  const progress = level === 4 ? 100 : Math.max(0, Math.min(100, Math.round((n - limits[level-1]) / (limits[level] - limits[level-1]) * 100)));
+  document.getElementById("homeRankLevel").textContent = "Lv" + level;
+  document.getElementById("homeRankTitle").textContent = getRank(n);
+  document.getElementById("homeRankStats").textContent = n + "問正解　★ " + stats.totalPoints + "点";
+  document.getElementById("homeRankFill").style.width = progress + "%";
+  document.getElementById("homeRankTrack").setAttribute("aria-valuenow", String(progress));
+  document.getElementById("homeCaseTotal").textContent = "全" + QUESTIONS.filter(isValidQuestion).length + "問";
 }
 
 function getRank(correct){
@@ -318,8 +313,8 @@ function isValidQuestion(q){
   return false;
 }
 
-function renderGenreCards(){
-  const grid = document.getElementById("genreGrid");
+function renderGenreCards(targetId = "genreGrid"){
+  const grid = document.getElementById(targetId);
   const cards = [];
   [...GENRES, "ミックス", "復習"].forEach(genre => {
     let count = 0;
@@ -337,8 +332,8 @@ function renderGenreCards(){
     const medal = stats.medals.includes(`${genre}メダル`) ? `<span class="medal">🏅 メダル</span>` : "";
     cards.push(`
       <button class="genreCard" onclick="startGenre('${escapeAttr(genre)}')">
-        <div>
-          <div class="icon">${GENRE_ICONS[genre] || "✨"}</div>
+        <div class="icon" aria-hidden="true">${GENRE_ICONS[genre] || "✨"}</div>
+        <div class="genre-info">
           <div class="genreTitle">${genre}</div>
           <div class="genreMeta">${meta}</div>
         </div>
@@ -397,7 +392,7 @@ function renderQuiz(){
   document.getElementById("progressBar").style.width = `${(state.index / state.pool.length) * 100}%`;
   document.getElementById("questionText").textContent = q.question;
   document.getElementById("questionTags").innerHTML = `
-    <span class="tag">${q.genre}</span>
+    <span class="tag" data-genre="${escapeAttr(q.genre)}">${q.genre}</span>
     <span class="tag">${q.subject}</span>
     <span class="tag ${getDifficultyClass(q.difficulty)}">${q.difficulty}</span>
     <span class="tag">${q.type === "choice" ? "4択" : "入力"}</span>
@@ -482,7 +477,7 @@ function renderFeedback(q, correct, points, bonus, userAnswer){
     ${bonusText}
     <div class="answerReveal">答え：${escapeHtml(q.answer)}</div>
     <div class="learning">📚 学習ポイント<br>${escapeHtml(q.learningPoint)}</div>
-    <p class="explain">${escapeHtml(q.explanation)}</p>
+    <p class="explain"><span class="explain-label">なぞなぞの解説</span>${escapeHtml(q.explanation)}</p>
   `;
   document.getElementById("nextBtn").textContent = state.index + 1 >= state.pool.length ? "結果を見る →" : "次の問題へ →";
 }
@@ -711,6 +706,7 @@ async function initApp(){
   const ok = await loadQuestions();
   if(!ok) return;
   warnQuestionDataIssues();
+  renderGenreCards("homeGenreGrid");
   renderMiniStats();
 }
 
